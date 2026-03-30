@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capítulo 3 - El Guajolotero Espacial</title>
+    <style>
+        :root {
+            --bg-color: #0d0d0d;
+            --paper-color: #1a1a1a;
+            --accent-color: #f0e68c; /* Amarillo Crema para diálogos */
+            --text-color: #b0b0b0;   /* Gris Platino para descanso visual */
+            --title-color: #00ffcc;  /* Aguamarina */
+            --danger-color: #990000; /* Rojo Óxido para ambiente de terror */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .page-wrap { 
+            max-width: 850px;
+            width: 100%;
+            background: var(--paper-color);
+            min-height: 100vh;
+            box-shadow: 0 0 50px #000;
+            border-left: 2px solid var(--danger-color);
+            border-right: 2px solid var(--danger-color);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s ease-out;
+        }
+
+        .page-active { 
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .text-content { 
+            padding: 50px; 
+            line-height: 1.9; 
+            font-size: 1.2rem;
+            text-align: justify;
+        }
+
+        h2 { 
+            color: var(--title-color); 
+            text-align: center;
+            font-size: 2.2rem;
+            border-bottom: 2px solid var(--danger-color);
+            padding-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        b { color: var(--accent-color); font-weight: bold; }
+        
+        .destacado { color: var(--danger-color); font-weight: bold; }
+
+        .btn-nav { 
+            display: flex; 
+            justify-content: center; 
+            padding: 40px; 
+            gap: 20px;
+        }
+
+        button { 
+            background: var(--danger-color); 
+            color: white;
+            border: none; 
+            padding: 12px 30px; 
+            border-radius: 25px; 
+            cursor: pointer; 
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+
+        button:hover {
+            box-shadow: 0 0 15px var(--title-color);
+            transform: scale(1.05);
+        }
+
+        .footer-credits {
+            text-align: center;
+            font-size: 0.9rem;
+            padding-bottom: 30px;
+            color: #555;
+        }
+
+        .img-header { 
+            width: 100%; 
+            display: block;
+            border-bottom: 5px solid var(--accent-color);
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="page-wrap" id="libro">
+        <img src="assets/img/cap3.jpg" class="img-header" alt="Escena Tres">
+
+    <div class="text-content">
+        <h2>CAPÍTULO 3: La Malvina y el Salto del Muerto</h2>
+        
+        <p>El "injerto" rugió con un sonido que mezclaba el silbido de una turbina de lujo con el tableteo de un motor desvielado. El acoplamiento entre el núcleo de plasma de la nave de <b>La Jefa</b> y el bloque de hierro del Guajolotero generaba una frecuencia armónica que hacía vibrar hasta las muelas. <b>El Tuercas</b> ajustaba los capacitores de flujo con una mano y sostenía un taco de canasta con la otra.</p>
+
+        <p>—<b>¡Aguas con la retroalimentación de positrones!</b> —advirtió El Tuercas—. <b>Si no estabilizamos el eje de la junta homocinética espacial, el campo de Higgs nos va a desintegrar como chicharrón en salsa verde. ¡Pásame la de perica, Frankie!</b></p>
+
+        <p><b>La Jefa</b> no apartaba la vista del mapa holográfico, donde una zona roja parpadeaba con intensidad. —<b>Tenemos que cruzar el Sector Derry-83. Es un cementerio de naves donde la interferencia psíquica es ley. Dicen que en ese vacío, las máquinas cobran una voluntad perversa.</b></p>
+
+        <p>—<b>Usted no se me angustie, mi estimada generala de mis batallas</b> —dijo <b>El Labioso</b>, acercándose con un café humeante—. <b>Con este motor y mi pericia al volante, pasamos porque pasamos. El mapa dice que "La Gran Pulga" está a solo tres saltos. Llegando ahí, borramos el pasado y yo me la llevo a un planeta con tres lunas para que vea que mi amor es astronómico.</b></p>
+
+        <p>La Jefa le soltó una respuesta sin despegar los ojos del radar: —<b>Si quieres ver estrellas, Poncho, asómate por la escotilla sin casco. A ver si al vacío le interesa tu labia de quinta. ¡A trabajar, que el radar marca una anomalía!</b></p>
+
+        <p class="destacado">EL ENCUENTRO EN EL PASILLO 14</p>
+        <p>Navegando por la penumbra del sector, se toparon con una pequeña estación de servicio que parecía un cajón de vecindad oxidado flotando en la nada. En la entrada, dos unidades de mantenimiento obsoletas discutían a gritos electrónicos. Uno era un cilindro bajito metido en un barril de combustible viejo, y el otro tenía una antena enorme y los depósitos de aire inflados como si tuviera paperas.</p>
+
+        <p>—<b>¡Es que no me tienes paciencia!</b> —pitaba el pequeño, lanzando un golpe al aire que no llegaba a ningún lado. —<b>¡Cállate, cállate, que me desesperas!</b> —respondía el de la antena—. <b>¡No me simpatizas! ¡Le voy a decir a mi unidad matriz!</b></p>
+
+        <p><b>Frankie</b> los miró desde la ventana con extrañeza: —<b>Chale, hasta en el espacio hay gente que no madura. Vámonos de aquí antes de que nos quieran cobrar la renta de la órbita.</b></p>
+
+        <p class="destacado">LA PERSECUCIÓN DE "LA MALVINA"</p>
+        <p>De pronto, una nave roja brillante, una interceptora de los años 50 restaurada con un brillo sobrenatural, se materializó a sus espaldas. No tenía piloto visible, pero sus luces frontales parecían ojos llenos de odio. Se llamaba <b>"La Malvina"</b>, y de sus comunicadores brotaba un rock and roll distorsionado que erizaba la piel.</p>
+
+        <p>La nave roja embistió al Guajolotero con una fuerza brutal, agrietando el vidrio reforzado. El aire empezaba a silbar hacia el vacío. <b>El Sonrisas</b>, con una calma que daba más miedo que el ataque, se amarró al asiento y cargó su escopeta de plasma recortada.</p>
+
+        <p>—<b>Frankie, prepara la inyección de nitrometano espacial</b> —ordenó El Sonrisas con voz gélida—. <b>Esa carcacha cree que es la dueña de la carretera, pero no conoce al Guajolotero. Vamos a volarle el carburador.</b></p>
+
+        <p>En un instante de tensión pura, la cámara pareció detenerse en los ojos del Sonrisas. Sabía exactamente dónde golpear. No era un simple convicto; era un especialista en el manejo de masas y energía cinética. El Guajolotero dio un giro de 180 grados, quedando de frente a su acosadora.</p>
+
+        <p class="destacado">EL DESENLACE</p>
+        <p>Un ente con cara de payaso pálido y extremidades de araña se proyectó en el parabrisas de la nave roja, ofreciendo globos de helio sólido que flotaban de forma antinatural. <b>El Labioso</b>, lejos de entrar en pánico, se asomó por el comunicador:</p>
+
+        <p>—<b>Oiga, mi payasito de la alegría... ¿esos globos se inflan o se los inflan? Porque para globos, los que traigo aquí en el motor, y si quiere ver un espectáculo de verdad, asómese a ver cómo le queda el maquillaje después de que le demos un pase por la defensa con este fierro.</b></p>
+
+        <p>El ente se quedó mudo. La confusión ante el albur y la jerga fue tal que su proyección empezó a fallar. Aprovechando el titubeo, <b>La Jefa</b> activó el propulsor injertado. </p>
+
+        <p>—<b>¡Salto en 3... 2... 1! ¡Agarren a El Pulgas!</b></p>
+
+        <p>El Guajolotero soltó una llamarada azul cobalto, atravesando el espectro de "La Malvina" y dejando atrás el sector de pesadilla. El silencio regresó, solo roto por el crujir del metal enfriándose.</p>
+
+        <p>—<b>Estuvo cerca</b> —dijo La Jefa, limpiándose el rostro—. <b>Pero ya tenemos la ruta libre. Próxima parada: "La Gran Pulga". Prepárense, que borrar un historial no va a ser tan fácil como ganarle una discusión al Labioso.</b></p>
+    </div>
+
+    <div class="btn-nav">
+        <button onclick="window.location.href='index.html'">Volver al Índice</button>
+        <button onclick="window.location.href='capitulo2.html'">Capítulo Anterior</button>
+        <button onclick="alert('Próximamente: El Planeta de los Archivos...')">Siguiente Capítulo</button>
+    </div>
+    
+    <div class="footer-credits">
+        Ruta Galáctica 69 - Una producción original
+    </div>
+</div>
+
+<script>
+    window.onload = () => {
+        document.getElementById('libro').classList.add('page-active');
+    };
+</script>
+
+</body>
+</html>

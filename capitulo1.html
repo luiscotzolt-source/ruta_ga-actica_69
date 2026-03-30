@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capítulo 1 - El Guajolotero Espacial</title>
+    <style>
+        :root {
+            --bg-color: #0d0d0d;        /* Negro profundo de fondo */
+            --paper-color: #1a1a1a;     /* Gris muy oscuro para el cuerpo */
+            --accent-color: #00ffcc;    /* Aguamarina (solo para el TÍTULO) */
+            --text-color: #b0b0b0;      /* Gris platino (suave para la vista) */
+            --dialogue-color: #f0e68c;  /* Caqui/Crema (resalta pero es muy relajado) */
+}
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .page-wrap { 
+            max-width: 850px;
+            width: 100%;
+            background: var(--paper-color);
+            min-height: 100vh;
+            box-shadow: 0 0 50px #000;
+            transform: translateX(50px);
+            opacity: 0;
+            transition: all 0.8s ease-out;
+        }
+
+        .page-active { 
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .img-header { 
+            width: 100%; 
+            display: block;
+            border-bottom: 5px solid var(--accent-color);
+        }
+
+        .text-content { 
+            padding: 50px; 
+            line-height: 1.8; 
+            font-size: 1.15rem;
+            text-align: justify;
+        }
+
+        h2 { 
+            color: var(--accent-color); 
+            text-transform: uppercase;
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        b { color: var(--dialogue-color); font-weight: bold; }
+
+        .btn-nav { 
+            display: flex; 
+            justify-content: center; 
+            padding: 40px; 
+        }
+
+         button { 
+            background: var(--danger-color); 
+            color: white;
+            border: none; 
+            padding: 12px 30px; 
+            border-radius: 25px; 
+            cursor: pointer; 
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            box-shadow: 0 0 20px var(--accent-color);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-wrap" id="libro">
+    <img src="assets/img/cap1.jpg" class="img-header" alt="Escena de la Cárcel">
+    
+    <div class="text-content">
+        <h2>CAPÍTULO 1: La Fuga del Sector 69</h2>
+        
+        <p>La cárcel del Sector 69 no era precisamente el hotel de lujo que el folleto intergaláctico prometía. Olía a ozono quemado y a calcetín de minero de asteroides. Ahí, encerrados por una "confusión de intereses", estaban los cinco jinetes del apocalipsis de barrio.</p>
+
+        <p>—<b>¡Chale, ya me dolió la rabadilla de estar sentado en este fierro!</b> —rezongó <b>Frankie</b>, mientras su brazo derecho hacía un ruido de licuadora vieja—. ¿No que tú muy chingón, Sonrisas? Dijiste que el plan era entrar y salir.</p>
+
+        <p><b>El Sonrisas</b> no despegó la vista de su moneda. Tenía esa calma que daba más miedo que un judicial en domingo. —<b>Relaja la raja, Frankie. El tiempo en el espacio es relativo... y relativamente estamos a punto de pelarnos.</b></p>
+
+        <p>En el suelo, <b>El Tuercas</b> sudaba frío con un cable entre los dientes. —<b>¡Ya casi, jifazo! Lo que pasa es que estos ojetes le pusieron un candado de 128 bits... pero no contaban con mi chicle motita y este clip. ¡Ay, cabrón, ya me dio un toque!</b></p>
+
+        <p>—<b>¡Ándale, apúrate, que ya me anda por un pulque de nopal cósmico!</b> —intervino <b>El Labioso</b>, guiñándole el ojo a la cámara de seguridad—. Oye, preciosa... ¿a qué hora sales al pan, mi reina? Mira que aquí tengo un motor de propulsión que te va a encantar...</p>
+
+        <p>De la esquina, <b>El Pulgas</b> soltó un eructo vibrante. El perro sarnoso se sacudió las pulgas cibernéticas. —<b>¡Ya cállate el hocico, Labioso! A la cámara ni le gustas. ¡Tuercas, si no abres esa puerta en tres segundos, te muerdo el otro brazo y ese sí es de carne!</b></p>
+
+        <p>¡ZAS! Un chispazo verde iluminó la celda. Los barrotes de neón parpadearon y se apagaron. —<b>¡Vámonos, que es mole de olla!</b> —gritó <b>El Sonrisas</b>, saltando de la litera.</p>
+
+        <p>Corrieron por los pasillos esquivando drones de vigilancia. Llegaron al hangar 4 y ahí estaba: la joya de la corona. Un carguero serie "Guajolote 3000" con abolladuras, un letrero de "Qué milagro, chaparrita" y asientos de peluche rojo.</p>
+
+        <p>—<b>¿En esa madre nos vamos a ir?</b> —preguntó Frankie incrédulo. —<b>Esta madre tiene motor de combustión de mulas</b> —dijo El Sonrisas—. <b>Súbanse y no respiren mucho, que el filtro de aire es un calcetín de El Pulgas.</b></p>
+
+        <p>La nave rugió, soltó humo negro y despegó dando brincos, como si fuera por una calle llena de baches en Poza Rica. De pronto, un sonido de "¡PUK!" y el motor se apagó. Frente a ellos, un planeta cubierto de agua con una pequeña isla de cristal.</p>
+
+        <p>El Guajolotero entró en la atmósfera encendido en llamas. Cayeron sobre la arena blanca con un estruendo. La escotilla se abrió y los cinco salieron tosiendo. Fue entonces cuando la vieron.</p>
+
+        <p>Caminando por la arena estaba una mujer imponente con traje de piloto ajustado y mirada de pocos amigos. —<b>¡Vaya, vaya!</b> —dijo la mujer—. <b>Miren lo que trajo la marea. ¿Vienen a rescatarme o solo vienen a dar lástima?</b></p>
+
+        <p><b>El Labioso</b> se acomodó el cuello de la camisa: —<b>Mire, mi reina... nosotros no damos lástima, damos... ¡puro sabor! ¿A poco no, muchachos?</b></p>
+
+        <p>—<b>Bienvenidos a la Isla de la Perdición</b> —dijo ella con una sonrisa burlona—. <b>Yo soy La Jefa. Y si quieren salir de aquí con vida, más les vale que sepan hacer algo más que verse feos.</b></p>
+    </div>
+
+   <div class="btn-nav">
+        <button onclick="window.location.href='index.html'">Volver al Índice</button>
+        <button onclick="window.location.href='capitulo2.html'">Siguiente Capítulo</button>
+    </div>
+</div>
+
+<script>
+    window.onload = () => {
+        document.getElementById('libro').classList.add('page-active');
+    };
+</script>
+
+</body>
+</html>
