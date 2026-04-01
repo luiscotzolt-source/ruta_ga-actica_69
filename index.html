@@ -5,181 +5,141 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ruta Galáctica 69 - Menú Principal</title>
     <style>
-        /* --- RESETEOCSS BÁSICO --- */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        /* --- RESETEO CSS --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        /* --- ESTILOS DE FONDO Y CUERPO --- */
         body, html {
             height: 100%;
-            font-family: 'Courier New', Courier, monospace; /* Tipografía tipo terminal retro */
-            background-color: #050510; /* Color oscuro base si la imagen no carga */
-            overflow: hidden; /* Evita scrolls innecesarios */
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #050510;
+            overflow-x: hidden;
+            color: #fff;
         }
 
-        /* El contenedor principal usa la imagen 1 como fondo, ajustada */
+        /* --- CONTENEDOR CON LA IMAGEN DE FONDO --- */
         .main-container {
             width: 100%;
-            height: 100%;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            justify-content: center; /* Centra el contenido verticalmente */
-            align-items: center; /* Centra el contenido horizontalmente */
-            
-            /* --- REFERENCIA A IMAGEN 1 DE PRIMERA TEMPORADA --- */
-            background-image: linear-gradient(to bottom, rgba(5, 5, 20, 0.8), rgba(15, 5, 30, 0.9)), 
-                              url(' assets/img/portada.jpg'); /* <--- CAMBIA ESTE NOMBRE SI ES NECESARIO */
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+            /* RUTA CORREGIDA SIN ESPACIOS */
+            background-image: linear-gradient(to bottom, rgba(5, 5, 20, 0.7), rgba(15, 5, 30, 0.8)), 
+                               url('assets/img/portada.jpg');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            
-            /* Efecto CRT de barrido (scanlines) sutil */
+            background-attachment: fixed;
             position: relative;
         }
 
-        /* Capa superpuesta para efecto de scanlines CRT */
+        /* Efecto CRT de monitor antiguo */
         .main-container::after {
             content: "";
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%);
             background-size: 100% 4px;
             z-index: 1;
             pointer-events: none;
         }
 
-        /* --- DETALLE: LÍNEA DE NEÓN SUPERIOR (como en tu imagen) --- */
         .neon-line {
             position: absolute;
-            top: 25%; /* Ajusta la posición vertical de la línea */
+            top: 12%;
             width: 80%;
             height: 2px;
             background: #ff0055;
-            box-shadow: 0 0 10px #ff0055, 0 0 20px #ff0055;
+            box-shadow: 0 0 15px #ff0055;
             z-index: 2;
         }
 
-        /* --- ESTILOS DEL TÍTULO "PRIMERA TEMPORADA" --- */
         .main-title {
-            font-size: 3rem;
-            color: #fff;
+            font-size: clamp(1.8rem, 6vw, 3rem);
             text-transform: uppercase;
-            letter-spacing: 5px;
-            margin-bottom: 50px;
+            letter-spacing: 6px;
+            margin-bottom: 40px;
             text-align: center;
             z-index: 3;
-            
-            /* Efecto de resplandor de neón rosa/rojo */
-            text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px #ff0055, 0 0 40px #ff0055, 0 0 60px #ff0055;
-            
-            /* Animación sutil de parpadeo electrónico */
-            animation: flicker 2s infinite alternate;
+            text-shadow: 0 0 10px #ff0055, 0 0 20px #ff0055;
+            animation: flicker 4s infinite alternate;
         }
 
-        /* --- CONTENEDOR DE ENLACES --- */
-        .menu-links {
-            display: flex;
-            flex-direction: column;
-            gap: 20px; /* Espaciado entre botones */
-            width: 90%;
-            max-width: 600px;
+        /* --- LISTA DE CAPÍTULOS SOLO TEXTO --- */
+        .menu-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* Dos columnas para orden */
+            gap: 15px 40px;
             z-index: 3;
+            max-width: 700px;
         }
 
-        /* --- ESTILOS DE LOS BOTONES DE CAPÍTULO (ENLACES) --- */
-        .cap-button {
-            display: block;
-            width: 100%;
-            padding: 15px 25px;
-            text-decoration: none; /* Quita el subrayado */
-            color: #00ffcc; /* Cian electrónico */
+        .cap-link {
+            text-decoration: none;
+            color: #00ffcc; /* Cian Neón */
             font-weight: bold;
-            font-size: 1.1rem;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 5px rgba(0, 255, 204, 0.5);
+            white-space: nowrap;
+        }
+
+        .cap-link:hover {
+            color: #fff;
+            text-shadow: 0 0 10px #00ffcc, 0 0 20px #00ffcc;
+            transform: translateX(10px); /* Efecto de desplazamiento al pasar el mouse */
+        }
+
+        .btn-credits {
+            grid-column: span 2;
             text-align: center;
-            
-            /* --- DETALLE DE BORDES REDONDEADOS (como en tu imagen) --- */
-            border: 2px solid #00ccff; /* Borde cian sutil */
-            border-radius: 50px; /* Bordes muy redondeados */
-            
-            background: rgba(0, 0, 0, 0.6); /* Fondo semi-transparente */
-            transition: all 0.3s ease; /* Transición suave para el hover */
-            
-            /* Resplandor base sutil */
-            box-shadow: 0 0 10px rgba(0, 204, 255, 0.3);
-            position: relative;
-            overflow: hidden;
+            margin-top: 20px;
+            color: #f1e05a; /* Amarillo Neón */
+            font-size: 1.4rem;
+            text-shadow: 0 0 5px #f1e05a;
         }
 
-        /* Detalle: Efecto de barrido de luz interna al pasar el mouse */
-        .cap-button::before {
-            content: '';
-            position: absolute;
-            top: 0; left: -100%;
-            width: 100%; height: 100%;
-            background: linear-gradient(120deg, transparent, rgba(0, 255, 204, 0.4), transparent);
-            transition: all 0.5s;
+        .btn-credits:hover {
+            color: #fff;
+            text-shadow: 0 0 15px #f1e05a;
         }
 
-        /* --- ESTILOS AL PASAR EL MOUSE (HOVER) --- */
-        .cap-button:hover {
-            color: #fff; /* Texto blanco al hacer hover */
-            border-color: #00ffcc; /* Borde más brillante */
-            background: rgba(0, 255, 204, 0.1); /* Ligero tinte cian */
-            
-            /* Resplandor intenso al hacer hover */
-            box-shadow: 0 0 15px #00ffcc, 0 0 30px #00ffcc;
-            transform: translateY(-3px); /* Pequeña elevación */
-        }
-
-        .cap-button:hover::before {
-            left: 100%;
-        }
-
-        /* --- ANIMACIÓN DE PARPADEO DEL TÍTULO --- */
         @keyframes flicker {
-            0%, 18%, 22%, 25%, 53%, 57%, 100% {
-                text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px #ff0055, 0 0 40px #ff0055, 0 0 60px #ff0055;
-            }
-            20%, 24%, 55% {
-                text-shadow: none;
-                color: rgba(255, 255, 255, 0.3);
-            }
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+            20%, 22%, 24%, 55% { opacity: 0.6; }
         }
 
-        /* --- RESPONSIVIDAD BÁSICA PARA MÓVILES --- */
-        @media (max-width: 768px) {
-            .main-title { font-size: 2rem; margin-bottom: 30px; letter-spacing: 3px; }
-            .cap-button { font-size: 0.9rem; padding: 12px 20px; }
-            .neon-line { top: 20%; width: 90%; }
+        /* AJUSTE PARA MÓVILES */
+        @media (max-width: 600px) {
+            .menu-list { grid-template-columns: 1fr; gap: 12px; }
+            .btn-credits { grid-column: span 1; }
+            .cap-link { font-size: 1.1rem; }
         }
     </style>
 </head>
 <body>
-
     <div class="main-container">
         <div class="neon-line"></div>
-
         <h1 class="main-title">Primera Temporada</h1>
-
-        <div class="menu-links">
-            
-            <a href="capitulo1.html" class="cap-button">
-                Capítulo 1: La Fuga del Sector 69
-            </a>
-
-            <a href="capitulo2.html" class="cap-button">
-                Capítulo 2: El encuentro con La Jefa y el baño magnético
-            </a>
-
-            <a href="capitulo3.html" class="cap-button">
-                Capítulo 3: La Malvina y el Salto del Muerto
-            </a>
-
+        
+        <div class="menu-list">
+            <a href="capitulo1.html" class="cap-link">Capítulo 1</a>
+            <a href="capitulo2.html" class="cap-link">Capítulo 2</a>
+            <a href="capitulo3.html" class="cap-link">Capítulo 3</a>
+            <a href="capitulo4.html" class="cap-link">Capítulo 4</a>
+            <a href="capitulo5.html" class="cap-link">Capítulo 5</a>
+            <a href="capitulo6.html" class="cap-link">Capítulo 6</a>
+            <a href="capitulo7.html" class="cap-link">Capítulo 7</a>
+            <a href="capitulo8.html" class="cap-link">Capítulo 8</a>
+            <a href="capitulo9.html" class="cap-link">Capítulo 9</a>
+            <a href="capitulo10.html" class="cap-link">Capítulo 10</a>
+            <a href="capitulo11.html" class="cap-link">Capítulo 11</a>
+            <a href="capitulo12.html" class="cap-link">Capítulo 12</a>
+            <a href="capitulo13.html" class="cap-link">Capítulo 13</a>
+            <a href="agradecimientos.html" class="cap-link btn-credits">Créditos Finales</a>
         </div>
     </div>
-
 </body>
 </html>
